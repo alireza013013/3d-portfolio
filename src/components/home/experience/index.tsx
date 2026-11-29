@@ -1,6 +1,6 @@
 // import { OrbitControls } from "@react-three/drei";
 import { useControls } from "leva";
-// import { Perf } from "r3f-perf";
+import { Perf } from "r3f-perf";
 
 // import { EffectComposer, Bloom, Vignette } from "@react-three/postprocessing";
 import Sun from "./sun";
@@ -25,7 +25,7 @@ const Experience = () => {
 
   return (
     <>
-      {/* <Perf position="top-left" /> */}
+      <Perf position="top-left" />
       {/* <OrbitControls enableZoom /> */}
       {/* <axesHelper args={[5]} /> */}
 

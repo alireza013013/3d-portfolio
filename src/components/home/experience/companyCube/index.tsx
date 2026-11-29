@@ -174,6 +174,7 @@ const CompanyCube = ({
         duration: 0.5,
         ease: "power3.inOut",
       });
+      setActiveIndex(0);
     }
 
     setIsCardEntered(false);
