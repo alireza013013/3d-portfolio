@@ -20,6 +20,9 @@ interface CompanyCubeProps {
   size?: number;
   startIndex?: number;
   showPositionCube: [number, number, number];
+  cubeId: string;
+  activeCubeId: string | null;
+  setActiveCubeId: (id: string | null) => void;
 }
 
 interface FaceTransform {
@@ -73,6 +76,9 @@ const CompanyCube = ({
   size = 2.2,
   startIndex = 0,
   showPositionCube,
+  cubeId,
+  activeCubeId,
+  setActiveCubeId,
 }: CompanyCubeProps) => {
   const materialProps = useControls("Company cube", {
     metalness: { value: 0.24, min: 0, max: 1, step: 0.001 },
@@ -134,12 +140,13 @@ const CompanyCube = ({
 
   const toggleCube = contextSafe(() => {
     const mesh = rootRef.current;
-    if (!mesh) return;
+    const rotationMesh = rotationGroupRef.current;
+    if (!mesh || !rotationMesh) return;
 
     const nextIsOpen = !isOpenRef.current;
     isOpenRef.current = nextIsOpen;
     gsap.killTweensOf(mesh.position);
-    gsap.killTweensOf(mesh.rotation);
+    gsap.killTweensOf(rotationMesh.rotation);
 
     if (!isOpen) {
       gsap.to(mesh.position, {
@@ -150,14 +157,16 @@ const CompanyCube = ({
         ease: "power3.inOut",
       });
 
-      gsap.to(mesh.rotation, {
-        x: getShortestTarget(mesh.rotation.x),
-        y: getShortestTarget(mesh.rotation.y),
-        z: getShortestTarget(mesh.rotation.z),
+      gsap.to(rotationMesh.rotation, {
+        x: getShortestTarget(rotationMesh.rotation.x),
+        y: getShortestTarget(rotationMesh.rotation.y),
+        z: getShortestTarget(rotationMesh.rotation.z),
         duration: 1.2,
         ease: "power3.out",
       });
+      setActiveCubeId(cubeId);
     } else {
+      setActiveCubeId(null);
       gsap.to(mesh.position, {
         x: position[0],
         y: position[1],
@@ -168,7 +177,7 @@ const CompanyCube = ({
     }
 
     setIsCardEntered(false);
-    setIsOpen(!isOpen);
+    setIsOpen((prev) => !prev);
   });
 
   const halfSize = size / 2 + 0.015;
@@ -214,12 +223,12 @@ const CompanyCube = ({
   );
 
   useFrame((_, delta) => {
-    if (!rootRef.current) return;
+    if (!rotationGroupRef.current) return;
 
     if (!isOpen) {
-      rootRef.current.rotation.x += delta * 0.2;
-      rootRef.current.rotation.y += delta * 0.1;
-      rootRef.current.rotation.z += delta * 0.1;
+      rotationGroupRef.current.rotation.x += delta * 0.2;
+      rotationGroupRef.current.rotation.y += delta * 0.1;
+      rotationGroupRef.current.rotation.z += delta * 0.1;
     }
   });
 
@@ -269,14 +278,16 @@ const CompanyCube = ({
           })()}
       </group>
 
-      <Html
-        position={[0, size / 2 + 0.8, 0]}
-        center
-        distanceFactor={18}
-        zIndexRange={[100, 0]}
-      >
-        <CubeTag name="Experience" isOpen={isOpen} onClick={toggleCube} />
-      </Html>
+      {(activeCubeId === null || activeCubeId === cubeId) && (
+        <Html
+          position={[0, size / 2 + 0.8, 0]}
+          center
+          distanceFactor={18}
+          zIndexRange={[100, 0]}
+        >
+          <CubeTag name="Experience" isOpen={isOpen} onClick={toggleCube} />
+        </Html>
+      )}
 
       {isOpen && (
         <Html

@@ -13,6 +13,9 @@ interface InformationCubeProps {
   size?: number;
   content: ReactNode;
   showPositionCube: [number, number, number];
+  cubeId: string;
+  activeCubeId: string | null;
+  setActiveCubeId: (id: string | null) => void;
 }
 
 const InformationCube = ({
@@ -20,6 +23,9 @@ const InformationCube = ({
   size = 2.2,
   content,
   showPositionCube,
+  cubeId,
+  activeCubeId,
+  setActiveCubeId,
 }: InformationCubeProps) => {
   const materialProps = useControls("information cube", {
     metalness: {
@@ -41,6 +47,7 @@ const InformationCube = ({
   useCursor(hovered);
 
   const meshRef = useRef<THREE.Mesh>(null);
+  const rootRef = useRef<THREE.Group>(null);
   const [isShowInformation, setIsShowInformation] = useState(false);
 
   const { contextSafe } = useGSAP();
@@ -51,14 +58,15 @@ const InformationCube = ({
   };
 
   const showInformation = contextSafe(() => {
+    const rootMesh = rootRef.current;
     const mesh = meshRef.current;
-    if (!mesh) return;
+    if (!mesh || !rootMesh) return;
 
-    gsap.killTweensOf(mesh.position);
+    gsap.killTweensOf(rootMesh.position);
     gsap.killTweensOf(mesh.rotation);
 
     if (!isShowInformation) {
-      gsap.to(mesh.position, {
+      gsap.to(rootMesh.position, {
         x: showPositionCube[0],
         y: showPositionCube[1],
         z: showPositionCube[2],
@@ -73,8 +81,10 @@ const InformationCube = ({
         duration: 1.2,
         ease: "power3.out",
       });
+      setActiveCubeId(cubeId);
     } else {
-      gsap.to(mesh.position, {
+      setActiveCubeId(null);
+      gsap.to(rootMesh.position, {
         x: position[0],
         y: position[1],
         z: position[2],
@@ -83,7 +93,7 @@ const InformationCube = ({
       });
     }
 
-    setIsShowInformation(!isShowInformation);
+    setIsShowInformation((prev) => !prev);
   });
 
   useFrame((_, delta) => {
@@ -97,47 +107,48 @@ const InformationCube = ({
   });
 
   return (
-    <mesh
-      ref={meshRef}
-      position={position}
-      onClick={showInformation}
-      onPointerOver={(e) => {
-        e.stopPropagation();
-        setHovered(true);
-      }}
-      onPointerOut={() => setHovered(false)}
-    >
-      <boxGeometry args={[size, size, size]} />
-      <meshStandardMaterial
-        color={materialProps.color}
-        metalness={materialProps.metalness}
-        roughness={materialProps.roughness}
-      />
-
-      <Html
-        position={[0, size / 2 + 0.8, 0]}
-        center
-        distanceFactor={18}
-        zIndexRange={[100, 0]}
+    <group ref={rootRef} position={position}>
+      <mesh
+        ref={meshRef}
+        onClick={showInformation}
+        onPointerOver={(e) => {
+          e.stopPropagation();
+          setHovered(true);
+        }}
+        onPointerOut={() => setHovered(false)}
       >
-        <CubeTag
-          name="Explore"
-          isOpen={isShowInformation}
-          onClick={showInformation}
+        <boxGeometry args={[size, size, size]} />
+        <meshStandardMaterial
+          color={materialProps.color}
+          metalness={materialProps.metalness}
+          roughness={materialProps.roughness}
         />
-      </Html>
-
-      {isShowInformation && (
+        {isShowInformation && (
+          <Html
+            position={[0, 0, size / 2 + 0.01]}
+            center
+            distanceFactor={6}
+            zIndexRange={[99, 0]}
+          >
+            {content}
+          </Html>
+        )}
+      </mesh>
+      {(activeCubeId === null || activeCubeId === cubeId) && (
         <Html
-          position={[0, 0, size / 2 + 0.01]}
+          position={[0, size / 2 + 0.8, 0]}
           center
-          distanceFactor={6}
-          zIndexRange={[99, 0]}
+          distanceFactor={18}
+          zIndexRange={[100, 0]}
         >
-          {content}
+          <CubeTag
+            name="Explore"
+            isOpen={isShowInformation}
+            onClick={showInformation}
+          />
         </Html>
       )}
-    </mesh>
+    </group>
   );
 };
 

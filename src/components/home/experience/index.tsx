@@ -9,6 +9,7 @@ import CubeShell from "./cubeShell/index";
 import InformationCube from "./InformationCube";
 import Explore from "./explore";
 import CompanyCube from "./companyCube";
+import { useState } from "react";
 
 const Experience = () => {
   const { backgroundColor } = useControls(
@@ -20,6 +21,7 @@ const Experience = () => {
   );
 
   const showPositionCube: [number, number, number] = [0, 0, 17];
+  const [activeCubeId, setActiveCubeId] = useState<string | null>(null);
 
   return (
     <>
@@ -45,12 +47,18 @@ const Experience = () => {
       <InformationCube
         content={<Explore />}
         showPositionCube={showPositionCube}
+        cubeId="information"
+        activeCubeId={activeCubeId}
+        setActiveCubeId={setActiveCubeId}
       />
 
       <CompanyCube
         position={[-5, 4, 6]}
         size={2.2}
         showPositionCube={showPositionCube}
+        cubeId="company"
+        activeCubeId={activeCubeId}
+        setActiveCubeId={setActiveCubeId}
       />
 
       <CubeShell
