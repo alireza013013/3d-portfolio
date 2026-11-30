@@ -1,5 +1,5 @@
 import { Html, useCursor } from "@react-three/drei";
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import { useControls } from "leva";
 import { useRef, useState, type ReactNode } from "react";
 import * as THREE from "three";
@@ -106,6 +106,14 @@ const InformationCube = ({
     }
   });
 
+  const { width, height } = useThree((state) => state.size);
+  const clamp01 = (value: number) => Math.max(0, Math.min(1, value));
+  const tWidth = clamp01((width - 320) / (1200 - 320));
+  const tHeight = clamp01((height - 600) / (900 - 600));
+
+  const t = Math.min(tWidth, tHeight);
+  const distanceFactor = 5 + (6.5 - 5) * t;
+
   return (
     <group ref={rootRef} position={position}>
       <mesh
@@ -127,7 +135,7 @@ const InformationCube = ({
           <Html
             position={[0, 0, size / 2 + 0.01]}
             center
-            distanceFactor={6}
+            distanceFactor={distanceFactor}
             zIndexRange={[99, 0]}
           >
             {content}
@@ -135,18 +143,12 @@ const InformationCube = ({
         )}
       </mesh>
       {(activeCubeId === null || activeCubeId === cubeId) && (
-        <Html
-          position={[0, size / 2 + 0.8, 0]}
-          center
-          distanceFactor={18}
-          zIndexRange={[100, 0]}
-        >
-          <CubeTag
-            name="Explore"
-            isOpen={isShowInformation}
-            onClick={showInformation}
-          />
-        </Html>
+        <CubeTag
+          size={size}
+          name="Explore"
+          isOpen={isShowInformation}
+          onClick={showInformation}
+        />
       )}
     </group>
   );

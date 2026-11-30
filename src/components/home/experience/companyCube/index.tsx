@@ -282,14 +282,12 @@ const CompanyCube = ({
       </group>
 
       {(activeCubeId === null || activeCubeId === cubeId) && (
-        <Html
-          position={[0, size / 2 + 0.8, 0]}
-          center
-          distanceFactor={18}
-          zIndexRange={[100, 0]}
-        >
-          <CubeTag name="Experience" isOpen={isOpen} onClick={toggleCube} />
-        </Html>
+        <CubeTag
+          size={size}
+          name="Experience"
+          isOpen={isOpen}
+          onClick={toggleCube}
+        />
       )}
 
       {isOpen && (
