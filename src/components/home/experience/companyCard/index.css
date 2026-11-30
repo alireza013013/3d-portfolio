@@ -1,6 +1,6 @@
 .company-card {
     box-sizing: border-box;
-    width: 340px;
+    width: 320px;
     padding: 18px;
     text-align: center;
     font-family: sans-serif;
@@ -38,20 +38,20 @@
 
 .position {
     margin-bottom: 10px;
-    font-size: 20px;
+    font-size: 18px;
     text-align: center;
 }
 
 .description {
     margin: auto;
     color: #d0cec8;
-    font-size: 14px;
+    font-size: 10px;
     text-align: center;
     line-height: 1.5;
 }
 
 
-@media (min-width: 1200px) {
+/* @media (min-width: 1200px) {
     .company-card {
         width: 480px;
         padding: 26px;
@@ -82,4 +82,4 @@
         font-size: 16px;
         line-height: 1.6;
     }
-}
+} */

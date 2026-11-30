@@ -269,6 +269,8 @@ const CompanyCube = ({
                 center
                 zIndexRange={[99, 0]}
                 occlude
+                distanceFactor={4.5}
+                eps={-1}
               >
                 <CompanyCard
                   company={company}

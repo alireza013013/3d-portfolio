@@ -10,6 +10,7 @@ import InformationCube from "./InformationCube";
 import Explore from "./explore";
 import CompanyCube from "./companyCube";
 import { useState } from "react";
+import { useThree } from "@react-three/fiber";
 
 const Experience = () => {
   const { backgroundColor } = useControls(
@@ -20,7 +21,10 @@ const Experience = () => {
     { collapsed: true },
   );
 
-  const showPositionCube: [number, number, number] = [0, 0, 17];
+  const { size } = useThree();
+
+  const showPositionCube: [number, number, number] =
+    size.width < 600 ? [0, 0, 18.5] : [0, 0, 17];
   const [activeCubeId, setActiveCubeId] = useState<string | null>(null);
 
   return (
