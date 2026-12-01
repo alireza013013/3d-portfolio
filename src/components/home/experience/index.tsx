@@ -10,6 +10,7 @@ import InformationCube from "./InformationCube";
 import Explore from "./explore";
 import CompanyCube from "./companyCube";
 import Skill from "./skill";
+import ProjectCube from "./projectCube";
 import { useState } from "react";
 import { useThree } from "@react-three/fiber";
 
@@ -73,6 +74,15 @@ const Experience = () => {
         size={2.2}
         showPositionCube={showPositionCube}
         cubeId="company"
+        activeCubeId={activeCubeId}
+        setActiveCubeId={setActiveCubeId}
+      />
+
+      <ProjectCube
+        position={[-5, -4, 6]}
+        size={2.2}
+        showPositionCube={showPositionCube}
+        cubeId="webApplication"
         activeCubeId={activeCubeId}
         setActiveCubeId={setActiveCubeId}
       />

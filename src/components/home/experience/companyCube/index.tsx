@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import CompanyCard, { type Company } from "../companyCard/index";
 import CubeTag from "../cubeTag";
+import ButtonSlider from "../buttonSlider";
 import "./index.css";
 
 import nitc from "../../../../assets/nitc.jpg";
@@ -298,43 +299,14 @@ const CompanyCube = ({
       )}
 
       {isOpen && (
-        <Html
-          position={[0, -size / 2 - 0.1, 0]}
-          center
-          distanceFactor={distanceFactor}
-          zIndexRange={[100, 0]}
-        >
-          <div
-            ref={navRef}
-            className="company-nav"
-            onClick={(event) => event.stopPropagation()}
-            aria-label="Company navigation"
-          >
-            <button
-              className="company-nav__button"
-              type="button"
-              onClick={() => changeCompany(-1)}
-              aria-label="Previous company"
-            >
-              <span aria-hidden="true">←</span>
-            </button>
-
-            <span className="company-nav__count" aria-live="polite">
-              <span>{String(activeIndex + 1).padStart(2, "0")}</span>
-              <span className="company-nav__separator">/</span>
-              <span>{String(companies.length).padStart(2, "0")}</span>
-            </span>
-
-            <button
-              className="company-nav__button"
-              type="button"
-              onClick={() => changeCompany(1)}
-              aria-label="Next company"
-            >
-              <span aria-hidden="true">→</span>
-            </button>
-          </div>
-        </Html>
+        <ButtonSlider
+          size={size}
+          isOpen={isOpen}
+          isCardEntered={isCardEntered}
+          activeIndex={activeIndex}
+          lengthList={companies.length}
+          changeSlide={(direction) => changeCompany(direction)}
+        />
       )}
     </group>
   );
