@@ -9,6 +9,7 @@ import CubeTag from "../cubeTag";
 import "./index.css";
 
 interface InformationCubeProps {
+  tagName: string;
   position?: [number, number, number];
   size?: number;
   content: ReactNode;
@@ -19,6 +20,7 @@ interface InformationCubeProps {
 }
 
 const InformationCube = ({
+  tagName,
   position = [5, 4, 6],
   size = 2.2,
   content,
@@ -145,7 +147,7 @@ const InformationCube = ({
       {(activeCubeId === null || activeCubeId === cubeId) && (
         <CubeTag
           size={size}
-          name="Explore"
+          name={tagName}
           isOpen={isShowInformation}
           onClick={showInformation}
         />

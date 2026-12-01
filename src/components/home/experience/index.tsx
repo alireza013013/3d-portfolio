@@ -9,6 +9,7 @@ import CubeShell from "./cubeShell/index";
 import InformationCube from "./InformationCube";
 import Explore from "./explore";
 import CompanyCube from "./companyCube";
+import Skill from "./skill";
 import { useState } from "react";
 import { useThree } from "@react-three/fiber";
 
@@ -49,9 +50,20 @@ const Experience = () => {
       <Sun />
 
       <InformationCube
+        tagName="Explore"
+        position={[5, 4, 6]}
         content={<Explore />}
         showPositionCube={showPositionCube}
         cubeId="information"
+        activeCubeId={activeCubeId}
+        setActiveCubeId={setActiveCubeId}
+      />
+      <InformationCube
+        tagName="Skill"
+        position={[5, -4, 6]}
+        content={<Skill />}
+        showPositionCube={showPositionCube}
+        cubeId="skill"
         activeCubeId={activeCubeId}
         setActiveCubeId={setActiveCubeId}
       />
