@@ -7,6 +7,7 @@ import { Html } from "@react-three/drei";
 
 interface ButtonSliderProps {
   size: number;
+  position?: [number, number, number];
   isOpen: boolean;
   isCardEntered: boolean;
   activeIndex: number;
@@ -16,6 +17,7 @@ interface ButtonSliderProps {
 
 const ButtonSlider = ({
   size,
+  position = [0, -size / 2 - 0.1, 0],
   isOpen,
   isCardEntered,
   activeIndex,
@@ -54,7 +56,7 @@ const ButtonSlider = ({
 
   return (
     <Html
-      position={[0, -size / 2 - 0.1, 0]}
+      position={position}
       center
       distanceFactor={distanceFactor}
       zIndexRange={[100, 0]}

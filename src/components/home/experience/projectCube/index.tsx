@@ -5,17 +5,21 @@ import * as THREE from "three";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import CubeTag from "../cubeTag";
+import ProjectCard, { type Project } from "../projectCard";
 import "./index.css";
 
 import { useFrame, useThree } from "@react-three/fiber";
+import ButtonSlider from "../buttonSlider";
 
 interface ProjectCubeProps {
+  nameTag: string;
   position?: [number, number, number];
   size?: number;
   startIndex?: number;
   showPositionCube: [number, number, number];
   cubeId: string;
   activeCubeId: string | null;
+  projects: Project[];
   setActiveCubeId: (id: string | null) => void;
 }
 
@@ -25,12 +29,14 @@ interface FaceTransform {
 }
 
 const ProjectCube = ({
+  nameTag,
   position = [0, 0, 0],
   size = 2.2,
   startIndex = 0,
   showPositionCube,
   cubeId,
   activeCubeId,
+  projects,
   setActiveCubeId,
 }: ProjectCubeProps) => {
   const materialProps = useControls("Project cube", {
@@ -47,8 +53,7 @@ const ProjectCube = ({
 
   const initialIndex = Math.min(
     Math.max(Math.trunc(startIndex), 0),
-    // companies.length - 1,
-    0,
+    projects.length - 1,
   );
 
   const [activeIndex, setActiveIndex] = useState(initialIndex);
@@ -65,22 +70,22 @@ const ProjectCube = ({
   const { contextSafe } = useGSAP();
 
   const changeProject = contextSafe((direction: -1 | 1) => {
-    // const rotationGroup = rotationGroupRef.current;
-    // if (!rotationGroup || companies.length < 2 || isChangingRef.current) {
-    //   return;
-    // }
-    // isChangingRef.current = true;
-    // const nextIndex =
-    //   (activeIndex + direction + companies.length) % companies.length;
-    // gsap.to(rotationGroup.rotation, {
-    //   y: rotationGroup.rotation.y - direction * (Math.PI / 2),
-    //   duration: 0.65,
-    //   ease: "power2.inOut",
-    //   onComplete: () => {
-    //     setActiveIndex(nextIndex);
-    //     isChangingRef.current = false;
-    //   },
-    // });
+    const rotationGroup = rotationGroupRef.current;
+    if (!rotationGroup || projects.length < 2 || isChangingRef.current) {
+      return;
+    }
+    isChangingRef.current = true;
+    const nextIndex =
+      (activeIndex + direction + projects.length) % projects.length;
+    gsap.to(rotationGroup.rotation, {
+      y: rotationGroup.rotation.y - direction * (Math.PI / 2),
+      duration: 0.65,
+      ease: "power2.inOut",
+      onComplete: () => {
+        setActiveIndex(nextIndex);
+        isChangingRef.current = false;
+      },
+    });
   });
 
   const getShortestTarget = (current: number) => {
@@ -212,15 +217,15 @@ const ProjectCube = ({
           />
         </mesh>
 
-        {/* {isOpen &&
+        {isOpen &&
           (() => {
-            const company = companies[activeIndex];
+            const project = projects[activeIndex];
             const face = faces[activeIndex];
-            if (!company || !face) return null;
+            if (!project || !face) return null;
 
             return (
               <Html
-                key={company.id}
+                key={project.id}
                 position={face.position}
                 rotation={face.rotation}
                 center
@@ -229,58 +234,34 @@ const ProjectCube = ({
                 distanceFactor={distanceFactor}
                 eps={-1}
               >
-                <CompanyCard
-                  company={company}
+                <ProjectCard
+                  project={project}
                   onEnterComplete={handleCardEnterComplete}
                 />
               </Html>
             );
-          })()} */}
+          })()}
       </group>
 
       {(activeCubeId === null || activeCubeId === cubeId) && (
-        <CubeTag size={size} name="Web" isOpen={isOpen} onClick={toggleCube} />
+        <CubeTag
+          size={size}
+          name={nameTag}
+          isOpen={isOpen}
+          onClick={toggleCube}
+        />
       )}
 
       {isOpen && (
-        <Html
-          position={[0, -size / 2 - 0.1, 0]}
-          center
-          distanceFactor={distanceFactor}
-          zIndexRange={[100, 0]}
-        >
-          <div
-            ref={navRef}
-            className="company-nav"
-            onClick={(event) => event.stopPropagation()}
-            aria-label="Project navigation"
-          >
-            <button
-              className="company-nav__button"
-              type="button"
-              onClick={() => changeProject(-1)}
-              aria-label="Previous project"
-            >
-              <span aria-hidden="true">←</span>
-            </button>
-
-            <span className="company-nav__count" aria-live="polite">
-              <span>{String(activeIndex + 1).padStart(2, "0")}</span>
-              <span className="company-nav__separator">/</span>
-              {/* <span>{String(companies.length).padStart(2, "0")}</span> */}
-              <span>2</span>
-            </span>
-
-            <button
-              className="company-nav__button"
-              type="button"
-              onClick={() => changeProject(1)}
-              aria-label="Next project"
-            >
-              <span aria-hidden="true">→</span>
-            </button>
-          </div>
-        </Html>
+        <ButtonSlider
+          size={size}
+          position={[0, -size / 2 - 0.15, 0]}
+          isOpen={isOpen}
+          isCardEntered={isCardEntered}
+          activeIndex={activeIndex}
+          lengthList={projects.length}
+          changeSlide={(direction) => changeProject(direction)}
+        />
       )}
     </group>
   );

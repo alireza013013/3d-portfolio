@@ -13,6 +13,7 @@ import Skill from "./skill";
 import ProjectCube from "./projectCube";
 import { useState } from "react";
 import { useThree } from "@react-three/fiber";
+import { webProjects, motionProjects } from "../../../constant/index";
 
 const Experience = () => {
   const { backgroundColor } = useControls(
@@ -82,8 +83,21 @@ const Experience = () => {
         position={[-5, -4, 6]}
         size={2.2}
         showPositionCube={showPositionCube}
+        nameTag="Web App"
         cubeId="webApplication"
         activeCubeId={activeCubeId}
+        projects={webProjects}
+        setActiveCubeId={setActiveCubeId}
+      />
+
+      <ProjectCube
+        position={[-6, 0, 6]}
+        size={2.2}
+        showPositionCube={showPositionCube}
+        nameTag="3D Project"
+        cubeId="3dProject"
+        activeCubeId={activeCubeId}
+        projects={motionProjects}
         setActiveCubeId={setActiveCubeId}
       />
 
