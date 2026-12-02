@@ -24,7 +24,7 @@ function CameraController() {
     },
     mobileX: { value: 0, min: -10, max: 10, step: 0.1 },
     mobileY: { value: 0, min: -10, max: 10, step: 0.1 },
-    mobileZ: { value: 22.4, min: 5, max: 50, step: 0.1 },
+    mobileZ: { value: 24, min: 5, max: 50, step: 0.1 },
     desktopX: { value: 0, min: -10, max: 10, step: 0.1 },
     desktopY: { value: 0, min: -10, max: 10, step: 0.1 },
     desktopZ: { value: 20, min: 5, max: 50, step: 0.1 },

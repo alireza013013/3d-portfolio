@@ -11,6 +11,9 @@ body,
   overflow: hidden;
   background-color: #241a1a;
   -webkit-tap-highlight-color: transparent;
+  font-family: "Share Tech Mono", monospace;
+  font-weight: 400;
+  font-style: normal;
 }
 
 

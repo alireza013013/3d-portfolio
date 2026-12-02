@@ -53,7 +53,7 @@ const Experience = () => {
 
       <InformationCube
         tagName="Explore"
-        position={[5, 4, 6]}
+        position={[4.6, 3.1, 6]}
         content={<Explore />}
         showPositionCube={showPositionCube}
         cubeId="information"
@@ -62,7 +62,7 @@ const Experience = () => {
       />
       <InformationCube
         tagName="Skill"
-        position={[5, -4, 6]}
+        position={[4.5, -4, 6]}
         content={<Skill />}
         showPositionCube={showPositionCube}
         cubeId="skill"
@@ -71,7 +71,7 @@ const Experience = () => {
       />
 
       <CompanyCube
-        position={[-5, 4, 6]}
+        position={[-1.6, 6, 6]}
         size={2.2}
         showPositionCube={showPositionCube}
         cubeId="company"
@@ -80,7 +80,7 @@ const Experience = () => {
       />
 
       <ProjectCube
-        position={[-5, -4, 6]}
+        position={[-1.8, -6.2, 6]}
         size={2.2}
         showPositionCube={showPositionCube}
         nameTag="Web App"
@@ -91,7 +91,7 @@ const Experience = () => {
       />
 
       <ProjectCube
-        position={[-6, 0, 6]}
+        position={[-5, 0, 6]}
         size={2.2}
         showPositionCube={showPositionCube}
         nameTag="3D Project"
