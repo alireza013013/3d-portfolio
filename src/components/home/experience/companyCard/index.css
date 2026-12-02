@@ -31,8 +31,9 @@
 
 .date {
     margin-bottom: 8px;
-    color: #e0b755;
-    font-size: 16px;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: bold;
 }
 
 .position {
@@ -43,42 +44,8 @@
 
 .description {
     margin: auto;
-    color: #d0cec8;
-    font-size: 10px;
+    /* color: #d0cec8; */
+    font-size: 12px;
     text-align: center;
     line-height: 1.5;
 }
-
-
-/* @media (min-width: 1200px) {
-    .company-card {
-        width: 480px;
-        padding: 26px;
-    }
-
-    .logos {
-        gap: 18px;
-        margin-bottom: 16px;
-    }
-
-    .logos a {
-        width: 90px;
-        height: 90px;
-        border-radius: 10px;
-    }
-
-    .date {
-        margin-bottom: 12px;
-        font-size: 18px;
-    }
-
-    .position {
-        margin-bottom: 14px;
-        font-size: 24px;
-    }
-
-    .description {
-        font-size: 16px;
-        line-height: 1.6;
-    }
-} */

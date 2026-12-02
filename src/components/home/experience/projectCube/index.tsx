@@ -234,10 +234,19 @@ const ProjectCube = ({
                 distanceFactor={distanceFactor}
                 eps={-1}
               >
-                <ProjectCard
-                  project={project}
-                  onEnterComplete={handleCardEnterComplete}
-                />
+                <div className="container-content">
+                  <ProjectCard
+                    project={project}
+                    onEnterComplete={handleCardEnterComplete}
+                  />
+                  <ButtonSlider
+                    isOpen={isOpen}
+                    isCardEntered={isCardEntered}
+                    activeIndex={activeIndex}
+                    lengthList={projects.length}
+                    changeSlide={(direction) => changeProject(direction)}
+                  />
+                </div>
               </Html>
             );
           })()}
@@ -249,18 +258,6 @@ const ProjectCube = ({
           name={nameTag}
           isOpen={isOpen}
           onClick={toggleCube}
-        />
-      )}
-
-      {isOpen && (
-        <ButtonSlider
-          size={size}
-          position={[0, -size / 2 - 0.15, 0]}
-          isOpen={isOpen}
-          isCardEntered={isCardEntered}
-          activeIndex={activeIndex}
-          lengthList={projects.length}
-          changeSlide={(direction) => changeProject(direction)}
         />
       )}
     </group>

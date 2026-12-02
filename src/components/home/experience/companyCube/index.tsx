@@ -280,10 +280,19 @@ const CompanyCube = ({
                 distanceFactor={distanceFactor}
                 eps={-1}
               >
-                <CompanyCard
-                  company={company}
-                  onEnterComplete={handleCardEnterComplete}
-                />
+                <div className="container-content">
+                  <CompanyCard
+                    company={company}
+                    onEnterComplete={handleCardEnterComplete}
+                  />
+                  <ButtonSlider
+                    isOpen={isOpen}
+                    isCardEntered={isCardEntered}
+                    activeIndex={activeIndex}
+                    lengthList={companies.length}
+                    changeSlide={(direction) => changeCompany(direction)}
+                  />
+                </div>
               </Html>
             );
           })()}
@@ -295,17 +304,6 @@ const CompanyCube = ({
           name="Experience"
           isOpen={isOpen}
           onClick={toggleCube}
-        />
-      )}
-
-      {isOpen && (
-        <ButtonSlider
-          size={size}
-          isOpen={isOpen}
-          isCardEntered={isCardEntered}
-          activeIndex={activeIndex}
-          lengthList={companies.length}
-          changeSlide={(direction) => changeCompany(direction)}
         />
       )}
     </group>

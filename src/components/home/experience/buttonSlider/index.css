@@ -14,8 +14,8 @@
     height: 34px;
     place-items: center;
     padding: 0;
-    color: #e0b755;
-    background: rgba(224, 183, 85, 0.08);
+    background-color: #e0b755;
+    color: white;
     border: 1px solid rgba(224, 183, 85, 0.35);
     border-radius: 50%;
     cursor: pointer;
@@ -29,7 +29,7 @@
 .slider-nav__button span {
     font-size: 20px;
     line-height: 1;
-    margin-bottom: 2px;
+    margin-bottom: 4px;
 }
 
 .slider-nav__button:hover {
@@ -51,14 +51,12 @@
 .slider-nav__count {
     display: flex;
     align-items: center;
-    gap: 7px;
-    min-width: 48px;
+    gap: 4px;
     justify-content: center;
-    color: #f3efe4;
-    font-size: 12px;
-    font-variant-numeric: tabular-nums;
+    color: #ffffff;
+    font-size: 14px;
 }
 
 .slider-nav__separator {
-    color: rgba(224, 183, 85, 0.55);
+    color: #e0b755;
 }
