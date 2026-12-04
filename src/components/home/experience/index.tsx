@@ -2,7 +2,7 @@
 import { useControls } from "leva";
 import { Perf } from "r3f-perf";
 
-// import { EffectComposer, Bloom, Vignette } from "@react-three/postprocessing";
+import { EffectComposer, Bloom, Vignette } from "@react-three/postprocessing";
 import Sun from "./sun";
 import Lighting from "./lighting";
 import CubeShell from "./cubeShell/index";
@@ -38,7 +38,7 @@ const Experience = () => {
 
       <color args={[backgroundColor]} attach="background" />
 
-      {/* <EffectComposer>
+      <EffectComposer>
         <Bloom
           intensity={1.2}
           luminanceThreshold={0.8}
@@ -46,7 +46,7 @@ const Experience = () => {
           mipmapBlur
         />
         <Vignette eskil={false} offset={0.25} darkness={0.85} />
-      </EffectComposer> */}
+      </EffectComposer>
       <Lighting />
 
       <Sun />
