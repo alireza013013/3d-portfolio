@@ -1,6 +1,6 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
-import { useControls } from "leva";
+import { Leva, useControls } from "leva";
 
 import Experience from "../../components/home/experience/index.tsx";
 
@@ -56,10 +56,26 @@ function CameraController() {
 }
 
 export default function Home() {
+  const [showDebug, setShowDebug] = useState(
+    () => window.location.hash === "#debug",
+  );
+
+  useEffect(() => {
+    const syncDebug = () => {
+      setShowDebug(window.location.hash === "#debug");
+    };
+
+    window.addEventListener("hashchange", syncDebug);
+    return () => window.removeEventListener("hashchange", syncDebug);
+  }, []);
+
   return (
-    <Canvas camera={{ position: [0, 0, 20] }}>
-      <CameraController />
-      <Experience />
-    </Canvas>
+    <>
+      <Leva hidden={!showDebug} />
+      <Canvas camera={{ position: [0, 0, 20] }}>
+        <CameraController />
+        <Experience />
+      </Canvas>
+    </>
   );
 }
