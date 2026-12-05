@@ -4,11 +4,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    min-width: 300px;
-    max-width: 300px;
-    min-height: 300px;
-    max-height: 300px;
-    overflow: hidden;
+    width: 290px;
+    height: 230px;
+    margin: auto;
     border-radius: 20px;
     background-color: #e9e9ee;
 }
@@ -20,6 +18,7 @@
     z-index: -1;
     background: linear-gradient(to top, rgba(11, 12, 26, 0.28), transparent 55%);
     pointer-events: none;
+    border-radius: 20px;
 }
 
 .project-card-image {
@@ -30,12 +29,12 @@
     height: 100%;
     object-fit: fill;
     filter: blur(3px);
+    border-radius: 20px;
     transition: transform 0.45s ease, filter 0.45s ease;
 }
 
 .project-card:hover .project-card-image {
-    transform: scale(1.04);
-    filter: blur(2px) saturate(1.08);
+    transform: scale(1.02);
 }
 
 .project-card-link {
@@ -107,22 +106,4 @@
 .project-card-description {
     font-size: 12px;
     line-height: 1.4;
-}
-
-@media (max-width: 600px) {
-    .project-card {
-        min-width: 220px;
-        max-width: 220px;
-        min-height: 220px;
-        max-height: 220px;
-        border-radius: 8px;
-    }
-
-    .project-card-title {
-        font-size: 16px;
-    }
-
-    .project-card-description {
-        font-size: 10px;
-    }
 }
