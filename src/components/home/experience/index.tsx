@@ -137,9 +137,9 @@ const Experience = () => {
 
       <CubeShell
         cubeCount={60}
-        shellRadius={8.5}
+        shellRadius={10}
         position={[0, 0, 0]}
-        baseCubeSize={4.5}
+        baseCubeSize={4.0}
         rotationSpeed={[0.01, 0.03, -0.015]}
         folderName="Outer Shell"
       />
