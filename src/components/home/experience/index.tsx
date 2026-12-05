@@ -26,11 +26,6 @@ const Experience = () => {
     { collapsed: true },
   );
 
-  // const { size } = useThree();
-  // const showPositionCube: [number, number, number] =
-  //   size.width < 600 ? [0, 0, 18.5] : [0, 0, 17];
-  // const [activeCubeId, setActiveCubeId] = useState<string | null>(null);
-
   const { width, height } = useThree((state) => state.size);
   const camera = useThree((state) => state.camera);
   const [activeCubeId, setActiveCubeId] = useState<string | null>(null);
@@ -58,9 +53,6 @@ const Experience = () => {
     0,
     cameraZ - distanceToFace - cubeSize / 2,
   ];
-  console.log("showPositionCube", showPositionCube);
-
-  const contentScale = facePx / designSize;
 
   return (
     <>

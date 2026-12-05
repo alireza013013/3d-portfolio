@@ -1,5 +1,5 @@
 import { Html, useCursor } from "@react-three/drei";
-import { useFrame, useThree } from "@react-three/fiber";
+import { useFrame } from "@react-three/fiber";
 import { useControls } from "leva";
 import { useRef, useState, type ReactNode } from "react";
 import * as THREE from "three";
@@ -59,46 +59,6 @@ const InformationCube = ({
     return Math.round(current / twoPi) * twoPi;
   };
 
-  const camera = useThree((state) => state.camera);
-
-  const logFrontFaceSize = () => {
-    const mesh = meshRef.current;
-    if (!mesh) return;
-
-    mesh.updateWorldMatrix(true, false);
-    camera.updateWorldMatrix(true, false);
-
-    const half = size / 2;
-
-    const corners = [
-      new THREE.Vector3(-half, -half, half),
-      new THREE.Vector3(half, -half, half),
-      new THREE.Vector3(half, half, half),
-      new THREE.Vector3(-half, half, half),
-    ];
-
-    const points = corners.map((corner) => {
-      // تبدیل از مختصات محلی به جهانی، بعد تصویر کردن با دوربین
-      const ndc = corner.applyMatrix4(mesh.matrixWorld).project(camera);
-
-      return {
-        x: ((ndc.x + 1) / 2) * width,
-        y: ((1 - ndc.y) / 2) * height,
-      };
-    });
-
-    const xs = points.map(({ x }) => x);
-    const ys = points.map(({ y }) => y);
-
-    const widthPx = Math.max(...xs) - Math.min(...xs);
-    const heightPx = Math.max(...ys) - Math.min(...ys);
-
-    console.log(`[${tagName}] Front face (CSS px)`, {
-      width: Number(widthPx.toFixed(2)),
-      height: Number(heightPx.toFixed(2)),
-    });
-  };
-
   const showInformation = contextSafe(() => {
     const rootMesh = rootRef.current;
     const mesh = meshRef.current;
@@ -122,7 +82,6 @@ const InformationCube = ({
         z: getShortestTarget(mesh.rotation.z),
         duration: 1.2,
         ease: "power3.out",
-        onComplete: logFrontFaceSize,
       });
       setActiveCubeId(cubeId);
     } else {
@@ -148,8 +107,6 @@ const InformationCube = ({
       meshRef.current.rotation.z += delta * 0.4;
     }
   });
-
-  const { width, height } = useThree((state) => state.size);
 
   return (
     <group ref={rootRef} position={position}>
