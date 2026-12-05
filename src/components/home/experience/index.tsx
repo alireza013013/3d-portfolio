@@ -1,6 +1,6 @@
 // import { OrbitControls } from "@react-three/drei";
 import { useControls } from "leva";
-import { Perf } from "r3f-perf";
+// import { Perf } from "r3f-perf";
 
 import Sun from "./sun";
 import Lighting from "./lighting";
@@ -56,7 +56,7 @@ const Experience = () => {
 
   return (
     <>
-      <Perf position="top-left" />
+      {/* <Perf position="top-left" /> */}
       {/* <OrbitControls enableZoom /> */}
       {/* <axesHelper args={[5]} /> */}
 
@@ -67,7 +67,7 @@ const Experience = () => {
 
       <Sun />
 
-      {/* <InformationCube
+      <InformationCube
         tagName="Explore"
         position={[4.6, 3.1, 6]}
         content={<Explore />}
@@ -115,7 +115,7 @@ const Experience = () => {
         activeCubeId={activeCubeId}
         projects={motionProjects}
         setActiveCubeId={setActiveCubeId}
-      /> */}
+      />
 
       <CubeShell
         cubeCount={100}
