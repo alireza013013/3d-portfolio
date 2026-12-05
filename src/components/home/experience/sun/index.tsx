@@ -16,7 +16,7 @@ const Sun = () => {
   } = useControls(
     "Plane Glow",
     {
-      glowTint: { value: "#ff4d00" },
+      glowTint: { value: "#ffac00" },
       glowStrength: { value: 5.9, min: 0, max: 400, step: 0.1 },
       haloRadius: { value: 0.03, min: 0, max: 0.5, step: 0.01 },
       haloSoftness: { value: 0.01, min: 0.01, max: 1, step: 0.01 },

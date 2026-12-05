@@ -2,7 +2,6 @@
 import { useControls } from "leva";
 import { Perf } from "r3f-perf";
 
-// import { EffectComposer, Bloom, Vignette } from "@react-three/postprocessing";
 import Sun from "./sun";
 import Lighting from "./lighting";
 import CubeShell from "./cubeShell/index";
@@ -11,6 +10,7 @@ import Explore from "./explore";
 import CompanyCube from "./companyCube";
 import Skill from "./skill";
 import ProjectCube from "./projectCube";
+import Effect from "./effect";
 import { useState } from "react";
 import { useThree } from "@react-three/fiber";
 import { webProjects, motionProjects } from "../../../constant/index";
@@ -21,7 +21,7 @@ const Experience = () => {
   const { backgroundColor } = useControls(
     "Environment",
     {
-      backgroundColor: { value: "#17212a" },
+      backgroundColor: { value: "#1c2731" },
     },
     { collapsed: true },
   );
@@ -62,20 +62,12 @@ const Experience = () => {
 
       <color args={[backgroundColor]} attach="background" />
 
-      {/* <EffectComposer>
-        <Bloom
-          intensity={1.2}
-          luminanceThreshold={0.8}
-          luminanceSmoothing={0.3}
-          mipmapBlur
-        />
-        <Vignette eskil={false} offset={0.25} darkness={0.85} />
-      </EffectComposer> */}
+      <Effect />
       <Lighting />
 
       <Sun />
 
-      <InformationCube
+      {/* <InformationCube
         tagName="Explore"
         position={[4.6, 3.1, 6]}
         content={<Explore />}
@@ -123,37 +115,37 @@ const Experience = () => {
         activeCubeId={activeCubeId}
         projects={motionProjects}
         setActiveCubeId={setActiveCubeId}
-      />
+      /> */}
 
       <CubeShell
-        cubeCount={220}
+        cubeCount={100}
         shellRadius={4.2}
         position={[0, 0, 0]}
-        baseCubeSize={1.8}
+        baseCubeSize={3.5}
         rotationSpeed={[0.02, 0.14, 0.01]}
         folderName="Inner Shell"
       />
 
       <CubeShell
-        cubeCount={140}
+        cubeCount={120}
         shellRadius={6.2}
         position={[0, 0, 0]}
-        baseCubeSize={2.2}
+        baseCubeSize={2.8}
         rotationSpeed={[-0.015, -0.07, 0.02]}
         folderName="Middle Shell"
       />
 
       <CubeShell
-        cubeCount={70}
+        cubeCount={60}
         shellRadius={8.5}
         position={[0, 0, 0]}
-        baseCubeSize={3.0}
+        baseCubeSize={4.5}
         rotationSpeed={[0.01, 0.03, -0.015]}
         folderName="Outer Shell"
       />
 
       <CubeShell
-        cubeCount={30}
+        cubeCount={20}
         shellRadius={16}
         position={[0, 0, 0]}
         baseCubeSize={4.0}
