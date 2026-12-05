@@ -234,13 +234,13 @@ const CompanyCube = ({
     }
   });
 
-  const { width, height } = useThree((state) => state.size);
-  const clamp01 = (value: number) => Math.max(0, Math.min(1, value));
-  const tWidth = clamp01((width - 320) / (1200 - 320));
-  const tHeight = clamp01((height - 600) / (900 - 600));
+  // const { width, height } = useThree((state) => state.size);
+  // const clamp01 = (value: number) => Math.max(0, Math.min(1, value));
+  // const tWidth = clamp01((width - 320) / (1200 - 320));
+  // const tHeight = clamp01((height - 600) / (900 - 600));
 
-  const t = Math.min(tWidth, tHeight);
-  const distanceFactor = 4 + (4.5 - 4) * t;
+  // const t = Math.min(tWidth, tHeight);
+  // const distanceFactor = 4 + (4.5 - 4) * t;
   return (
     <group ref={rootRef} position={position}>
       <group
@@ -277,7 +277,6 @@ const CompanyCube = ({
                 center
                 zIndexRange={[99, 0]}
                 occlude
-                distanceFactor={distanceFactor}
                 eps={-1}
               >
                 <div className="container-content">
