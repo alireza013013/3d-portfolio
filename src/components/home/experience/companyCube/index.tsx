@@ -14,7 +14,7 @@ import payesh from "../../../../assets/payesh.jpg";
 import gamatrain from "../../../../assets/gamatrain.png";
 import karlancer from "../../../../assets/karlancer.png";
 import ponisha from "../../../../assets/ponisha.svg";
-import { useFrame, useThree } from "@react-three/fiber";
+import { useFrame } from "@react-three/fiber";
 
 interface CompanyCubeProps {
   position?: [number, number, number];
