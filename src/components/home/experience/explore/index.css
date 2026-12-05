@@ -1,40 +1,51 @@
 .profile-card {
-    width: 210px;
-    padding: 16px;
     color: #fff;
     text-align: center;
+    width: 320px;
+    height: 320px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }
 
 .profile-card__avatar {
-    width: 64px;
-    height: 64px;
+    width: 100px;
+    height: 100px;
     object-fit: cover;
     border: 2px solid #e0b755;
     border-radius: 50%;
 }
 
 .profile-card__greeting {
-    margin: 10px 0 0;
-    font-size: 15px;
+    font-size: 26px;
+    margin-top: 12px;
 }
 
 .profile-card__name {
-    margin: 2px 0;
     color: #e0b755;
-    font-size: 24px;
+    font-size: 34px;
+    margin-top: 4px;
 }
 
 .profile-card__title {
-    margin: 4px 0 14px;
-    font-size: 13px;
+    font-size: 26px;
+    white-space: nowrap;
+    margin-top: 4px;
+}
+
+.line-seperator {
+    background-color: rgba(224, 183, 85, 0.45);
+    width: 90%;
+    height: 2px;
+    margin: 16px 0;
 }
 
 .profile-card__links {
     display: flex;
     justify-content: center;
     gap: 14px;
-    padding-top: 10px;
-    border-top: 1px solid rgba(224, 183, 85, 0.45);
 }
 
 .profile-card__links a {
@@ -44,8 +55,8 @@
 }
 
 .social-image {
-    width: 20px;
-    height: 20px;
+    width: 26px;
+    height: 26px;
 }
 
 .profile-card__links a:hover {

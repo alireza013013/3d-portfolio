@@ -15,6 +15,8 @@ import { useState } from "react";
 import { useThree } from "@react-three/fiber";
 import { webProjects, motionProjects } from "../../../constant/index";
 
+import { MathUtils, PerspectiveCamera } from "three";
+
 const Experience = () => {
   const { backgroundColor } = useControls(
     "Environment",
@@ -24,11 +26,41 @@ const Experience = () => {
     { collapsed: true },
   );
 
-  const { size } = useThree();
+  // const { size } = useThree();
+  // const showPositionCube: [number, number, number] =
+  //   size.width < 600 ? [0, 0, 18.5] : [0, 0, 17];
+  // const [activeCubeId, setActiveCubeId] = useState<string | null>(null);
 
-  const showPositionCube: [number, number, number] =
-    size.width < 600 ? [0, 0, 18.5] : [0, 0, 17];
+  const { width, height } = useThree((state) => state.size);
+  const camera = useThree((state) => state.camera);
   const [activeCubeId, setActiveCubeId] = useState<string | null>(null);
+
+  if (!(camera instanceof PerspectiveCamera)) {
+    throw new Error("Experience requires a PerspectiveCamera");
+  }
+
+  const designSize = 320;
+  const cubeSize = 2.2;
+  const gutter = 12;
+  const cameraZ = width < 600 ? 24 : 20;
+
+  const facePx = Math.max(
+    1,
+    Math.min(designSize, width - 2 * gutter, height - 2 * gutter),
+  );
+
+  const halfFov = MathUtils.degToRad(camera.fov) / 2;
+  const distanceToFace =
+    (cubeSize * height * camera.zoom) / (2 * facePx * Math.tan(halfFov));
+
+  const showPositionCube: [number, number, number] = [
+    0,
+    0,
+    cameraZ - distanceToFace - cubeSize / 2,
+  ];
+  console.log("showPositionCube", showPositionCube);
+
+  const contentScale = facePx / designSize;
 
   return (
     <>

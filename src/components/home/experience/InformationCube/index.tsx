@@ -59,6 +59,46 @@ const InformationCube = ({
     return Math.round(current / twoPi) * twoPi;
   };
 
+  const camera = useThree((state) => state.camera);
+
+  const logFrontFaceSize = () => {
+    const mesh = meshRef.current;
+    if (!mesh) return;
+
+    mesh.updateWorldMatrix(true, false);
+    camera.updateWorldMatrix(true, false);
+
+    const half = size / 2;
+
+    const corners = [
+      new THREE.Vector3(-half, -half, half),
+      new THREE.Vector3(half, -half, half),
+      new THREE.Vector3(half, half, half),
+      new THREE.Vector3(-half, half, half),
+    ];
+
+    const points = corners.map((corner) => {
+      // تبدیل از مختصات محلی به جهانی، بعد تصویر کردن با دوربین
+      const ndc = corner.applyMatrix4(mesh.matrixWorld).project(camera);
+
+      return {
+        x: ((ndc.x + 1) / 2) * width,
+        y: ((1 - ndc.y) / 2) * height,
+      };
+    });
+
+    const xs = points.map(({ x }) => x);
+    const ys = points.map(({ y }) => y);
+
+    const widthPx = Math.max(...xs) - Math.min(...xs);
+    const heightPx = Math.max(...ys) - Math.min(...ys);
+
+    console.log(`[${tagName}] Front face (CSS px)`, {
+      width: Number(widthPx.toFixed(2)),
+      height: Number(heightPx.toFixed(2)),
+    });
+  };
+
   const showInformation = contextSafe(() => {
     const rootMesh = rootRef.current;
     const mesh = meshRef.current;
@@ -82,6 +122,7 @@ const InformationCube = ({
         z: getShortestTarget(mesh.rotation.z),
         duration: 1.2,
         ease: "power3.out",
+        onComplete: logFrontFaceSize,
       });
       setActiveCubeId(cubeId);
     } else {
@@ -109,12 +150,6 @@ const InformationCube = ({
   });
 
   const { width, height } = useThree((state) => state.size);
-  const clamp01 = (value: number) => Math.max(0, Math.min(1, value));
-  const tWidth = clamp01((width - 320) / (1200 - 320));
-  const tHeight = clamp01((height - 600) / (900 - 600));
-
-  const t = Math.min(tWidth, tHeight);
-  const distanceFactor = 5 + (6.5 - 5) * t;
 
   return (
     <group ref={rootRef} position={position}>
@@ -134,12 +169,7 @@ const InformationCube = ({
           roughness={materialProps.roughness}
         />
         {isShowInformation && (
-          <Html
-            position={[0, 0, size / 2 + 0.01]}
-            center
-            distanceFactor={distanceFactor}
-            zIndexRange={[99, 0]}
-          >
+          <Html position={[0, 0, size / 2 + 0.01]} center zIndexRange={[99, 0]}>
             {content}
           </Html>
         )}

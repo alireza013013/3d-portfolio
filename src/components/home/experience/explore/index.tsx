@@ -16,7 +16,7 @@ const Explore = () => {
       if (!cardRef.current) return;
 
       const elements = cardRef.current.querySelectorAll(
-        ".profile-card__avatar, .profile-card__greeting, .profile-card__name, .profile-card__title, .profile-card__links a",
+        ".profile-card__avatar, .profile-card__greeting, .profile-card__name, .profile-card__title, .line-seperator , .profile-card__links a",
       );
 
       gsap.from(elements, {
@@ -39,9 +39,10 @@ const Explore = () => {
       onClick={(event) => event.stopPropagation()}
     >
       <img className="profile-card__avatar" src={avatar} alt="Alireza" />
-      <p className="profile-card__greeting">HELLO,</p>
-      <h2 className="profile-card__name">I'm Alireza</h2>
-      <p className="profile-card__title">Front-end Developer</p>
+      <span className="profile-card__greeting">HELLO,</span>
+      <span className="profile-card__name">I'm Alireza</span>
+      <span className="profile-card__title">Front-end Developer</span>
+      <div className="line-seperator"></div>
       <nav className="profile-card__links" aria-label="Social links">
         <a
           href="https://github.com/alireza013013"
