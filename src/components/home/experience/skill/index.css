@@ -1,20 +1,17 @@
 .skill-panel {
-    box-sizing: border-box;
-    width: 240px;
-    padding: 4px;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-around;
     flex-wrap: wrap;
-    gap: 8px;
+    width: 300px;
+    height: 300px;
+    padding: 8px;
 }
 
 .container-skill-logo {
-    width: 25%;
-    height: 30px;
+    width: 30%;
+    height: 40px;
     display: flex;
-    align-items: center;
-    justify-content: center;
 }
 
 

@@ -4,12 +4,12 @@ import html from "../assets/tech/html.png"
 import css from "../assets/tech/css.png"
 import reactjs from "../assets/tech/reactjs.png"
 import tailwind from "../assets/tech/tailwind.png"
-import git from "../assets/tech/git.png"
-import figma from "../assets/tech/figma.png"
+// import git from "../assets/tech/git.png"
+// import figma from "../assets/tech/figma.png"
 import threejs from "../assets/tech/threejs.svg"
 import vue from "../assets/tech/vue.png"
 import vuetify from "../assets/tech/vuetify.png"
-import pinia from "../assets/tech/pinia.png"
+// import pinia from "../assets/tech/pinia.png"
 import net from "../assets/tech/net.png"
 import postgres from "../assets/tech/postgresql.png"
 import nuxt from "../assets/tech/nuxt.svg"
@@ -67,11 +67,11 @@ export const technologies = [
         icon: tailwind,
         color: "rgb(137 195 205)"
     },
-    {
-        name: "Pinia",
-        icon: pinia,
-        color: "#ffce44"
-    },
+    // {
+    //     name: "Pinia",
+    //     icon: pinia,
+    //     color: "#ffce44"
+    // },
     {
         name: "Postgresql",
         icon: postgres,
@@ -82,16 +82,16 @@ export const technologies = [
         icon: threejs,
         color: "#51525c"
     },
-    {
-        name: "git",
-        icon: git,
-        color: "rgb(233 178 161)"
-    },
-    {
-        name: "figma",
-        icon: figma,
-        color: "white"
-    },
+    // {
+    //     name: "git",
+    //     icon: git,
+    //     color: "rgb(233 178 161)"
+    // },
+    // {
+    //     name: "figma",
+    //     icon: figma,
+    //     color: "white"
+    // },
     {
         name: "vuetify",
         icon: vuetify,
